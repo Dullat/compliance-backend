@@ -9,6 +9,9 @@ const app = express();
 import errorHandler from "./middleware/errorHandler.middleware.js";
 import { NotFound } from "./errors/errors.error.js";
 
+// ----------------- import routes ---------------
+import authRoute from "./routes/auth.route.js";
+
 // ----------------- Use -------------------------
 app.use(cookieParser());
 app.use(
@@ -18,6 +21,9 @@ app.use(
   }),
 );
 app.use(express.json());
+
+// ----------------- Routes ----------------------
+app.use("/api/auth", authRoute);
 
 // ----------------- Status ----------------------
 app.get("/status", (req, res) => {
