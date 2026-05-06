@@ -1,5 +1,5 @@
 import Auth from "../models/auth.model.js";
-import { BadRequest } from "../errors/errors.error.js";
+import { BadRequest, NotFound } from "../errors/errors.error.js";
 import genToken from "../utils/genToken.js";
 
 import crypto from "crypto";
@@ -64,9 +64,51 @@ export const loginUser = async (req, res, next) => {
     res.status(200).json({
       success: true,
       user: {
+        id: user._id,
         email: user.email,
       },
       hashedToken,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const getUser = async (req, res, next) => {
+  try {
+    const { id } = req.body;
+
+    if (!id) throw new BadRequest();
+
+    const user = await Auth.findById(id).select("-password");
+
+    if (!user) throw new NotFound("User not found");
+
+    res.status(200).json({
+      success: true,
+      message: "User found successfully",
+      user,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const logoutUser = async (req, res, next) => {
+  try {
+    const { email } = req.body;
+
+    if (!email) throw new BadRequest();
+
+    res.clearCookie("accessToken", {
+      httpOnly: true,
+      sameSite: "strict",
+      secure: false,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "User logged-out successfully",
     });
   } catch (err) {
     next(err);
