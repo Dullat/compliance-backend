@@ -47,6 +47,7 @@ export const loginUser = async (req, res, next) => {
     const { accessToken, refreshToken } = genToken({
       _id: user._id,
       email: user.email,
+      role: user.role,
     });
 
     const hashedToken = await crypto
