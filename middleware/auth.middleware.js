@@ -1,8 +1,8 @@
-import { BadRequrest, Unauthorized } from "../errors/errors.error.js";
+import { BadRequest, Unauthorized, Forbidden } from "../errors/errors.error.js";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
 
-const protected = async (req, res, next) => {
+export const protect = async (req, res, next) => {
   try {
     const accessToken = req.cookies.accessToken;
 
