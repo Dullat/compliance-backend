@@ -14,6 +14,7 @@ import authRoute from "./routes/auth.route.js";
 import frameworkRoute from "./routes/framework.route.js";
 import organizationRoute from "./routes/organization.route.js";
 import productRoute from "./routes/product.route.js";
+import complianceRoute from "./routes/compliance.route.js";
 
 // ----------------- Use -------------------------
 app.use(cookieParser());
@@ -30,6 +31,7 @@ app.use("/api/auth", authRoute);
 app.use("/api/organization", organizationRoute);
 app.use("/api/framework", frameworkRoute);
 app.use("/api/product", productRoute);
+app.use("/api/compliance", complianceRoute);
 
 // ----------------- Status ----------------------
 app.get("/status", (req, res) => {
