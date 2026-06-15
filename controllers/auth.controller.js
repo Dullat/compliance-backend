@@ -77,7 +77,7 @@ export const loginUser = async (req, res, next) => {
 
 export const getUser = async (req, res, next) => {
   try {
-    const { id } = req.body;
+    const { _id: id } = req.user;
 
     if (!id) throw new BadRequest();
 
@@ -97,9 +97,9 @@ export const getUser = async (req, res, next) => {
 
 export const logoutUser = async (req, res, next) => {
   try {
-    const { email } = req.body;
+    // const { email } = req.body;
 
-    if (!email) throw new BadRequest();
+    // if (!email) throw new BadRequest();
 
     res.clearCookie("accessToken", {
       httpOnly: true,

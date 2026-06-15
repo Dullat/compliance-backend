@@ -11,6 +11,9 @@ import { NotFound } from "./errors/errors.error.js";
 
 // ----------------- import routes ---------------
 import authRoute from "./routes/auth.route.js";
+import frameworkRoute from "./routes/framework.route.js";
+import organizationRoute from "./routes/organization.route.js";
+import productRoute from "./routes/product.route.js";
 
 // ----------------- Use -------------------------
 app.use(cookieParser());
@@ -24,6 +27,9 @@ app.use(express.json());
 
 // ----------------- Routes ----------------------
 app.use("/api/auth", authRoute);
+app.use("/api/organization", organizationRoute);
+app.use("/api/framework", frameworkRoute);
+app.use("/api/product", productRoute);
 
 // ----------------- Status ----------------------
 app.get("/status", (req, res) => {

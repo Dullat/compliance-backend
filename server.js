@@ -1,5 +1,6 @@
 import app from "./app.js";
 import connectDb from "./db/connectDb.js";
+import qClient from "./db/quadrand.connect.js";
 
 const startServer = async () => {
   try {
