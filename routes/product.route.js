@@ -3,6 +3,7 @@ import { upload } from "../middleware/multer.js";
 import {
   createProduct,
   getProductsByCompany,
+  getAllProducts,
 } from "../controllers/product.controller.js";
 import { isUser, protect } from "../middleware/auth.middleware.js";
 
@@ -16,5 +17,6 @@ router.post(
   createProduct,
 );
 router.get("/get-by-company/:companyId", protect, getProductsByCompany);
+router.get("/get-products", protect, getAllProducts);
 
 export default router;

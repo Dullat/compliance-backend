@@ -67,3 +67,16 @@ export const getProductsByCompany = async (req, res) => {
     next(err);
   }
 };
+
+export const getAllProducts = async (req, res) => {
+  try {
+    const products = await Product.find({ isActive: true });
+    return res.status(200).json({
+      data: products,
+    });
+  } catch (err) {
+    return res.status(500).json({
+      message: err.message,
+    });
+  }
+};
